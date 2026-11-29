@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import animeNature1 from "@/assets/anime-nature-1.jpg";
 import animeNature2 from "@/assets/anime-nature-2.jpg";
 import animeNature3 from "@/assets/anime-nature-3.jpg";
-import { TiltedCard } from "@/components/TiltedCard";
+import { FlipCard } from "@/components/FlipCard";
 import { THOUGHTS } from "@/data/thoughts";
 
 export const Route = createFileRoute("/")({
@@ -86,7 +86,8 @@ function Index() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="w-full"
           >
-            <TiltedCard
+            <FlipCard
+              flipped={isEnglish}
               imageSrc={backdrop.src}
               imageAlt={backdrop.alt}
               onClick={handleCardClick}
@@ -95,49 +96,33 @@ function Index() {
                   ? `${thought.english} — ${thought.author}. Click for next thought.`
                   : `${thought.marathi} — ${thought.authorMarathi}. Click to translate to English.`
               }
-            >
-              <AnimatePresence mode="wait">
-                {isEnglish ? (
-                  <motion.div
-                    key="en"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.32, ease: "easeOut" }}
-                    className="flex max-w-2xl flex-col items-center"
-                  >
-                    <p className="font-display text-xl leading-relaxed italic text-hero-foreground sm:text-3xl md:text-4xl">
-                      “{thought.english}”
-                    </p>
-                    <p className="mt-5 text-xs tracking-[0.18em] uppercase text-hero-muted sm:mt-6 sm:text-sm">
-                      {thought.author} · {thought.source}
-                    </p>
-                    <span className="mt-4 text-[11px] tracking-widest uppercase text-hero-muted/75 sm:mt-6">
-                      Click for next thought
-                    </span>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="mr"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.32, ease: "easeOut" }}
-                    className="flex max-w-2xl flex-col items-center"
-                  >
-                    <p className="font-devanagari text-xl leading-relaxed font-medium text-hero-foreground sm:text-3xl md:text-4xl">
-                      {thought.marathi}
-                    </p>
-                    <p className="mt-5 font-devanagari text-sm text-hero-muted sm:mt-6 sm:text-base">
-                      — {thought.authorMarathi}
-                    </p>
-                    <span className="mt-4 text-[11px] tracking-widest uppercase text-hero-muted/75 sm:mt-6">
-                      Click to translate
-                    </span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </TiltedCard>
+              front={
+                <div className="flex max-w-2xl flex-col items-center">
+                  <p className="font-devanagari text-xl leading-relaxed font-medium text-hero-foreground drop-shadow-sm sm:text-3xl md:text-4xl">
+                    {thought.marathi}
+                  </p>
+                  <p className="mt-5 font-devanagari text-sm text-hero-muted sm:mt-6 sm:text-base">
+                    — {thought.authorMarathi}
+                  </p>
+                  <span className="mt-4 text-[11px] tracking-widest uppercase text-hero-muted/80 sm:mt-6">
+                    Click to flip &amp; translate
+                  </span>
+                </div>
+              }
+              back={
+                <div className="flex max-w-2xl flex-col items-center">
+                  <p className="font-display text-xl leading-relaxed italic text-hero-foreground drop-shadow-sm sm:text-3xl md:text-4xl">
+                    “{thought.english}”
+                  </p>
+                  <p className="mt-5 text-xs tracking-[0.18em] uppercase text-hero-muted sm:mt-6 sm:text-sm">
+                    {thought.author} · {thought.source}
+                  </p>
+                  <span className="mt-4 text-[11px] tracking-widest uppercase text-hero-muted/80 sm:mt-6">
+                    Click for next thought
+                  </span>
+                </div>
+              }
+            />
           </motion.div>
         </AnimatePresence>
       </section>
