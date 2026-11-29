@@ -99,7 +99,7 @@ function Index() {
               front={
                 <div className="flex max-w-2xl flex-col items-center">
                   <p className="font-devanagari text-xl leading-relaxed font-medium text-hero-foreground drop-shadow-sm sm:text-3xl md:text-4xl">
-                    {thought.marathi}
+                    “{thought.marathi}”
                   </p>
                   <p className="mt-5 font-devanagari text-sm text-hero-muted sm:mt-6 sm:text-base">
                     — {thought.authorMarathi}
