@@ -70,7 +70,7 @@ function Index() {
         <h1 className="font-title text-[32px] font-medium tracking-wide text-foreground">
           Suvichar
         </h1>
-        <span className="font-devanagari text-sm text-muted-foreground">सुविचार</span>
+        <span className="font-title text-[32px] text-muted-foreground">सुविचार</span>
       </header>
 
       <section
