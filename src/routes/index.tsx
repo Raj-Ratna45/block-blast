@@ -67,10 +67,10 @@ function Index() {
   return (
     <main className="flex h-dvh w-screen flex-col items-center justify-between overflow-hidden bg-background px-5 py-7 text-foreground sm:px-10 sm:py-9">
       <header className="flex items-baseline gap-2.5">
-        <h1 className="font-display text-2xl font-medium tracking-wide text-foreground sm:text-3xl">
+        <h1 className="font-title text-[32px] font-medium tracking-wide text-foreground">
           Suvichar
         </h1>
-        <span className="font-devanagari text-sm text-muted-foreground">सुविचार</span>
+        <span className="font-title text-[32px] text-muted-foreground">सुविचार</span>
       </header>
 
       <section

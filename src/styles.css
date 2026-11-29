@@ -75,6 +75,7 @@
   --color-hero-muted: var(--hero-muted);
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-devanagari: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-title: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
 }
 
