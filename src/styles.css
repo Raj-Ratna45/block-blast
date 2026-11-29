@@ -71,6 +71,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-surface-band: var(--surface-band);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -101,6 +103,8 @@
   --input: oklch(0.895 0.014 80);
   --ring: oklch(0.64 0.118 62);
   --surface-band: oklch(0.956 0.011 82);
+  --ink: oklch(0.3 0.05 50);
+  --ink-muted: oklch(0.44 0.045 52);
   --hero-foreground: oklch(0.986 0.008 85);
   --hero-muted: oklch(0.92 0.014 82);
   --hero-scrim: linear-gradient(

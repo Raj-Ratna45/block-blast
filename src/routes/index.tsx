@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
-import animeNature1 from "@/assets/anime-nature-1.jpg";
-import animeNature2 from "@/assets/anime-nature-2.jpg";
-import animeNature3 from "@/assets/anime-nature-3.jpg";
+import parchmentTemplate from "@/assets/parchment-template.jpg";
 import { FlipCard } from "@/components/FlipCard";
 import { THOUGHTS } from "@/data/thoughts";
 
@@ -29,27 +27,11 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const CARD_BACKDROPS = [
-  {
-    src: animeNature1,
-    alt: "Soothing anime sunrise landscape over misty hills and a calm river",
-  },
-  {
-    src: animeNature2,
-    alt: "Peaceful anime twilight lake with wildflowers and glowing fireflies",
-  },
-  {
-    src: animeNature3,
-    alt: "Tranquil anime sunlit lotus pond in a misty forest clearing",
-  },
-] as const;
-
 function Index() {
   const [index, setIndex] = useState(0);
   const [isEnglish, setIsEnglish] = useState(false);
 
   const thought = THOUGHTS[index] ?? THOUGHTS[0];
-  const backdrop = CARD_BACKDROPS[index % CARD_BACKDROPS.length] ?? CARD_BACKDROPS[0];
 
   function handleCardClick() {
     if (!isEnglish) {
@@ -65,7 +47,17 @@ function Index() {
   const counter = `${String(index + 1).padStart(2, "0")} / ${String(THOUGHTS.length).padStart(2, "0")}`;
 
   return (
-    <main className="flex h-dvh w-screen flex-col items-center justify-between overflow-hidden bg-background px-5 py-7 text-foreground sm:px-10 sm:py-9">
+    <main className="relative flex h-dvh w-screen flex-col items-center justify-between overflow-hidden px-5 pt-[6.5vh] pb-[9vh] text-foreground sm:px-10">
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${parchmentTemplate})`,
+          filter: "brightness(1.16) saturate(0.72)",
+        }}
+      />
+      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-[oklch(0.98_0.012_86)]/40" />
+
       <header className="flex items-baseline gap-2.5">
         <h1 className="font-title text-[32px] font-medium tracking-wide text-foreground underline decoration-foreground/25 decoration-1 underline-offset-8">
           Suvichar
@@ -88,8 +80,6 @@ function Index() {
           >
             <FlipCard
               flipped={isEnglish}
-              imageSrc={backdrop.src}
-              imageAlt={backdrop.alt}
               onClick={handleCardClick}
               ariaLabel={
                 isEnglish
@@ -98,26 +88,26 @@ function Index() {
               }
               front={
                 <div className="flex max-w-2xl flex-col items-center">
-                  <p className="font-devanagari text-xl leading-relaxed font-medium text-hero-foreground drop-shadow-sm sm:text-3xl md:text-4xl">
+                  <p className="font-devanagari text-xl leading-relaxed font-medium text-ink sm:text-3xl md:text-4xl">
                     “{thought.marathi}”
                   </p>
-                  <p className="mt-5 font-devanagari text-sm text-hero-muted sm:mt-6 sm:text-base">
+                  <p className="mt-5 font-devanagari text-sm text-ink-muted sm:mt-6 sm:text-base">
                     — {thought.authorMarathi}
                   </p>
-                  <span className="mt-4 text-[11px] tracking-widest uppercase text-hero-muted/80 sm:mt-6">
+                  <span className="mt-4 text-[11px] tracking-widest uppercase text-ink-muted/80 sm:mt-6">
                     Click to flip &amp; translate
                   </span>
                 </div>
               }
               back={
                 <div className="flex max-w-2xl flex-col items-center">
-                  <p className="font-display text-xl leading-relaxed italic text-hero-foreground drop-shadow-sm sm:text-3xl md:text-4xl">
+                  <p className="font-display text-xl leading-relaxed italic text-ink sm:text-3xl md:text-4xl">
                     “{thought.english}”
                   </p>
-                  <p className="mt-5 text-xs tracking-[0.18em] uppercase text-hero-muted sm:mt-6 sm:text-sm">
+                  <p className="mt-5 text-xs tracking-[0.18em] uppercase text-ink-muted sm:mt-6 sm:text-sm">
                     {thought.author} · {thought.source}
                   </p>
-                  <span className="mt-4 text-[11px] tracking-widest uppercase text-hero-muted/80 sm:mt-6">
+                  <span className="mt-4 text-[11px] tracking-widest uppercase text-ink-muted/80 sm:mt-6">
                     Click for next thought
                   </span>
                 </div>
