@@ -1,4 +1,4 @@
-# Marathi Thoughts Unfold
+# Blog Last
 
 i want to make a thoughts website, and i want thre ui to be clean and soothing, i want thooughts of the people of marathi liturataturre and i am someone wjo is so inspired by sane guruji
 
