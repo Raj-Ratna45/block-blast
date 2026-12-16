@@ -34,7 +34,7 @@ type SoundClip = {
  */
 const CLEAR_CLIPS: SoundClip[] = [
   {
-    url: "/audio/block-blast-fahh.mp3",
+    url: import.meta.env.BASE_URL + "audio/block-blast-fahh.mp3",
     buffer: null,
     gain: 1,
     loading: false,
@@ -43,7 +43,7 @@ const CLEAR_CLIPS: SoundClip[] = [
     length: 1.2,
   },
   {
-    url: "/audio/block-blast-mosambi.mp3",
+    url: import.meta.env.BASE_URL + "audio/block-blast-mosambi.mp3",
     buffer: null,
     gain: 1,
     loading: false,
@@ -52,7 +52,7 @@ const CLEAR_CLIPS: SoundClip[] = [
     length: 1.55,
   },
   {
-    url: "/audio/block-blast-sahur.mp3",
+    url: import.meta.env.BASE_URL + "audio/block-blast-sahur.mp3",
     buffer: null,
     gain: 1,
     loading: false,
@@ -64,7 +64,7 @@ const CLEAR_CLIPS: SoundClip[] = [
 
 /** Game over: the "moye moye" meme. */
 const GAME_OVER_CLIP: SoundClip = {
-  url: "/audio/block-blast-moye.mp3",
+  url: import.meta.env.BASE_URL + "audio/block-blast-moye.mp3",
   buffer: null,
   gain: 1,
   loading: false,

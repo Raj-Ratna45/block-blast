@@ -1,24 +1,13 @@
-# Blog Last
+# Block Blast
 
-i want to make a thoughts website, and i want thre ui to be clean and soothing, i want thooughts of the people of marathi liturataturre and i am someone wjo is so inspired by sane guruji
+[Play Block Blast](https://raj-ratna45.github.io/block-blast/) · [Raj-Ratna’s portfolio](https://raj-ratna45.github.io/portfolio/)
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0ae4109b-8c68-50e8-a358-4ac0bf1ce300).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Fit pieces onto an 8×8 board. Tap to rotate, then drag a piece into place. Fill a row or column to clear it and earn points. The game ends when no remaining piece fits.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install dependencies with `npm ci`, then run `npm run dev` for the original TanStack Start app or `npm test` for the tests.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+The public demo uses the same React game with a guest-only start screen. Run `npx vite build --config vite.pages.ts` and publish the contents of `dist/pages` to the gh-pages branch.
+
+Originally built with [Lovable](https://lovable.dev).
