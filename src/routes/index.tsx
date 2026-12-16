@@ -1,127 +1,27 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "motion/react";
-import parchmentTemplate from "@/assets/parchment-template.jpg";
-import { FlipCard } from "@/components/FlipCard";
-import { THOUGHTS } from "@/data/thoughts";
+
+import { BlockBlast } from "@/components/game/BlockBlast";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Suvichar — Thoughts from Marathi Literature" },
+      { title: "Block Blast — Block Puzzle" },
       {
         name: "description",
-        content:
-          "A serene space for timeless thoughts from Marathi literature, inspired by Sane Guruji.",
+        content: "Drag blocks onto the grid and clear rows and columns.",
       },
-      { property: "og:title", content: "Suvichar — Thoughts from Marathi Literature" },
+      { property: "og:title", content: "Block Blast — Block Puzzle" },
       {
         property: "og:description",
-        content:
-          "A serene space for timeless thoughts from Marathi literature, inspired by Sane Guruji.",
+        content: "Drag blocks onto the grid and clear rows and columns.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Index,
+  component: IndexPage,
 });
 
-function Index() {
-  const [index, setIndex] = useState(0);
-  const [isEnglish, setIsEnglish] = useState(false);
-
-  const thought = THOUGHTS[index] ?? THOUGHTS[0];
-
-  function handleCardClick() {
-    if (!isEnglish) {
-      setIsEnglish(true);
-      return;
-    }
-    setIsEnglish(false);
-    setIndex((prev) => (prev + 1) % THOUGHTS.length);
-  }
-
-  if (!thought) return null;
-
-  const counter = `${String(index + 1).padStart(2, "0")} / ${String(THOUGHTS.length).padStart(2, "0")}`;
-
-  return (
-    <main className="relative flex h-dvh w-screen flex-col items-center justify-between overflow-hidden px-5 pt-[6.5vh] pb-[9vh] text-foreground sm:px-10">
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${parchmentTemplate})`,
-          filter: "brightness(1.16) saturate(0.72)",
-        }}
-      />
-      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-[oklch(0.98_0.012_86)]/40" />
-
-      <header className="flex items-baseline gap-2.5">
-        <h1 className="font-title text-[32px] font-medium tracking-wide text-foreground underline decoration-foreground/25 decoration-1 underline-offset-8">
-          Suvichar
-        </h1>
-        <span className="font-devanagari text-sm text-muted-foreground underline decoration-muted-foreground/40 decoration-1 underline-offset-4">सुविचार</span>
-      </header>
-
-      <section
-        aria-label="Marathi literary thought"
-        className="flex w-full max-w-[min(820px,92vw)] flex-1 items-center justify-center py-4"
-      >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={thought.id}
-            initial={{ opacity: 0, y: 16, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -14, scale: 0.985 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full"
-          >
-            <FlipCard
-              flipped={isEnglish}
-              onClick={handleCardClick}
-              ariaLabel={
-                isEnglish
-                  ? `${thought.english} — ${thought.author}. Click for next thought.`
-                  : `${thought.marathi} — ${thought.authorMarathi}. Click to translate to English.`
-              }
-              front={
-                <div className="flex max-w-2xl flex-col items-center">
-                  <p className="font-devanagari text-xl leading-relaxed font-medium text-ink sm:text-3xl md:text-4xl">
-                    “{thought.marathi}”
-                  </p>
-                  <p className="mt-5 font-devanagari text-sm text-ink-muted sm:mt-6 sm:text-base">
-                    — {thought.authorMarathi}
-                  </p>
-                  <span className="mt-4 text-[11px] tracking-widest uppercase text-ink-muted/80 sm:mt-6">
-                    Click to flip &amp; translate
-                  </span>
-                </div>
-              }
-              back={
-                <div className="flex max-w-2xl flex-col items-center">
-                  <p className="font-display text-xl leading-relaxed italic text-ink sm:text-3xl md:text-4xl">
-                    “{thought.english}”
-                  </p>
-                  <p className="mt-5 text-xs tracking-[0.18em] uppercase text-ink-muted sm:mt-6 sm:text-sm">
-                    {thought.author} · {thought.source}
-                  </p>
-                  <span className="mt-4 text-[11px] tracking-widest uppercase text-ink-muted/80 sm:mt-6">
-                    Click for next thought
-                  </span>
-                </div>
-              }
-            />
-          </motion.div>
-        </AnimatePresence>
-      </section>
-
-      <footer className="flex items-center gap-3 text-xs tracking-widest uppercase text-muted-foreground">
-        <span>Inspired by Sane Guruji</span>
-        <span aria-hidden="true">·</span>
-        <span>{counter}</span>
-      </footer>
-    </main>
-  );
+function IndexPage() {
+  return <BlockBlast />;
 }

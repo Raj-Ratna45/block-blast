@@ -81,17 +81,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Suvichar — Thoughts from Marathi Literature" },
+      { title: "Block Blast — Block Puzzle" },
       {
         name: "description",
-        content:
-          "A calm collection of timeless thoughts from Marathi literature, inspired by Sane Guruji.",
+        content: "Drag blocks onto the grid and clear rows and columns.",
       },
-      { property: "og:title", content: "Suvichar — Thoughts from Marathi Literature" },
+      { property: "og:title", content: "Block Blast — Block Puzzle" },
       {
         property: "og:description",
-        content:
-          "A calm collection of timeless thoughts from Marathi literature, inspired by Sane Guruji.",
+        content: "Drag blocks onto the grid and clear rows and columns.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

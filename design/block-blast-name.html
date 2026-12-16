@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Block Blast — name design</title>
+    <style>
+      :root {
+        --orange: #ffb84d;
+        --pink: #ff5d8f;
+        --purple: #a98bff;
+        --yellow: #ffe066;
+        --ink: #0d0b2b;
+        --line: rgba(255, 255, 255, 0.1);
+        --muted: rgba(255, 255, 255, 0.55);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 48px 32px 64px;
+        color: #fff;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background:
+          radial-gradient(ellipse at 50% -10%, #2f2a7d 0%, transparent 55%),
+          radial-gradient(ellipse at 90% 110%, #3a1c52 0%, transparent 45%),
+          #0d0b2b;
+      }
+
+      .page-head {
+        max-width: 1180px;
+        margin: 0 auto 32px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--orange);
+      }
+
+      .page-head h1 {
+        margin: 0;
+        font-size: clamp(26px, 3.4vw, 40px);
+        letter-spacing: -0.02em;
+      }
+
+      .page-head p.sub {
+        margin: 10px 0 0;
+        max-width: 56ch;
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+        gap: 22px;
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+        box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+        overflow: hidden;
+      }
+
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 20px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.78);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .label .num {
+        color: var(--orange);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tag {
+        margin-left: auto;
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: #2a1020;
+        background: linear-gradient(90deg, var(--orange), var(--pink));
+      }
+
+      .stage {
+        display: grid;
+        place-items: center;
+        min-height: 210px;
+        padding: 28px 24px;
+        background:
+          radial-gradient(ellipse at 50% 40%, rgba(80, 70, 190, 0.32), transparent 68%),
+          repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 34px),
+          repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 34px);
+      }
+
+      .note {
+        margin: 0;
+        padding: 14px 20px 18px;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      /* ---------- 01 · Arcade Pop ---------- */
+      .arcade {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transform: rotate(-2deg);
+      }
+
+      .mark {
+        width: 46px;
+        height: 46px;
+        flex: none;
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+        transform: rotate(-6deg);
+      }
+
+      .arcade-word {
+        display: flex;
+        align-items: baseline;
+        white-space: nowrap;
+      }
+
+      .arcade-word span {
+        font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: clamp(34px, 4.4vw, 52px);
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+        background: linear-gradient(180deg, #ffe08a 0%, #ffb84d 28%, #ff5d8f 66%, #b79bff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-stroke: 1.4px rgba(22, 8, 46, 0.9);
+        filter: drop-shadow(0 2px 0 #8a2456) drop-shadow(0 4px 0 #6d1c45) drop-shadow(0 6px 0 #4c1331)
+          drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+      }
+
+      .arcade-word span:nth-child(odd) {
+        transform: rotate(-2.4deg) translateY(1px);
+      }
+
+      .arcade-word span:nth-child(even) {
+        transform: rotate(1.6deg) translateY(-1px);
+      }
+
+      .arcade-word .gap {
+        width: 0.26em;
+      }
+
+      /* ---------- 02 · Block Tiles ---------- */
+      .tiles {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .tiles .row {
+        display: flex;
+        gap: 9px;
+      }
+
+      .tile {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif;
+        font-size: 30px;
+        font-weight: 900;
+        color: #241031;
+        background: linear-gradient(155deg, #ffd36b 0%, #ff9a5a 34%, #ff5d8f 100%);
+        box-shadow:
+          inset 0 -6px 0 rgba(70, 10, 50, 0.28),
+          inset 0 4px 0 rgba(255, 255, 255, 0.42),
+          0 6px 0 #40102c,
+          0 12px 22px rgba(0, 0, 0, 0.55);
+        transform: rotate(-2deg);
+      }
+
+      .tile.c2 {
+        background: linear-gradient(155deg, #ffb4d3 0%, #ff5d8f 45%, #d93a8c 100%);
+        color: #2a0c22;
+      }
+
+      .tile.c3 {
+        background: linear-gradient(155deg, #cfc4ff 0%, #a98bff 45%, #7d5cf0 100%);
+        color: #1b0f3d;
+      }
+
+      .tile:nth-child(even) {
+        transform: rotate(1.8deg) translateY(2px);
+      }
+
+      /* ---------- 03 · Neon Marquee ---------- */
+      .neon-wrap {
+        position: relative;
+        padding: 18px 8px;
+      }
+
+      .neon-word {
+        position: relative;
+        font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif;
+        font-size: clamp(30px, 3.6vw, 44px);
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        color: transparent;
+        -webkit-text-stroke: 2px #ff9ecb;
+        text-shadow:
+          0 0 6px #ff5d8f,
+          0 0 18px #ff5d8f,
+          0 0 38px rgba(255, 93, 143, 0.85),
+          0 0 70px rgba(169, 139, 255, 0.7);
+      }
+
+      .neon-word::after {
+        content: "BLOCK BLAST";
+        position: absolute;
+        inset: 0;
+        color: rgba(255, 255, 255, 0.07);
+        -webkit-text-stroke: 0;
+        text-shadow: none;
+      }
+
+      .neon-rule {
+        margin: 14px auto 0;
+        width: 64%;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, var(--pink), var(--purple), transparent);
+        box-shadow: 0 0 14px var(--pink);
+      }
+
+      /* ---------- 04 · Stacked Burst ---------- */
+      .lockup {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 30px;
+      }
+
+      .lockup .burst {
+        position: absolute;
+        left: 50%;
+        top: 54%;
+        width: 300px;
+        height: 300px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+          from 4deg,
+          rgba(255, 184, 77, 0.24) 0deg 5deg,
+          transparent 5deg 17deg
+        );
+        -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+        pointer-events: none;
+      }
+
+      .lockup .mark {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        transform: rotate(-8deg);
+      }
+
+      .lockup .small {
+        position: relative;
+        margin-top: 2px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.62em;
+        text-indent: 0.62em;
+        color: var(--orange);
+      }
+
+      .lockup .big {
+        position: relative;
+        font-family: "Arial Black", "Segoe UI Black", Impact, sans-serif;
+        font-size: clamp(52px, 6vw, 76px);
+        font-weight: 900;
+        font-style: italic;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        background: linear-gradient(180deg, #fff2c2 0%, #ffb84d 30%, #ff5d8f 72%, #a98bff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(22, 8, 46, 0.9);
+        filter: drop-shadow(0 3px 0 #8a2456) drop-shadow(0 6px 0 #5a1739)
+          drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65));
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-head">
+      <p class="eyebrow">Block Blast · wordmark study</p>
+      <h1>Four ways to say the name</h1>
+      <p class="sub">
+        Same palette as the board — orange, pink and violet on deep indigo. Each option works at
+        header size and can scale up for a splash screen. Tell me a number and I’ll wire it in.
+      </p>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="label"><span class="num">01</span> Arcade Pop <span class="tag">Recommended</span></div>
+        <div class="stage">
+          <div class="arcade">
+            <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffb84d" />
+                  <stop offset="0.55" stop-color="#ff5d8f" />
+                  <stop offset="1" stop-color="#a98bff" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="18" height="18" rx="4" fill="url(#g1)" />
+              <rect x="28" y="2" width="18" height="18" rx="4" fill="url(#g1)" opacity=".85" />
+              <rect x="2" y="28" width="18" height="18" rx="4" fill="url(#g1)" opacity=".7" />
+              <rect x="28" y="28" width="18" height="18" rx="4" fill="url(#g1)" opacity=".55" />
+            </svg>
+            <div class="arcade-word" aria-label="Block Blast">
+              <span>B</span><span>L</span><span>O</span><span>C</span><span>K</span>
+              <span class="gap"></span>
+              <span>B</span><span>L</span><span>A</span><span>S</span><span>T</span>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          Heavy italic, hard 3D edge and a playful letter bounce. Strongest at 28–40px in the app
+          header, and it still reads when the whole lockup is only 240px wide.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="label"><span class="num">02</span> Block Tiles</div>
+        <div class="stage">
+          <div class="tiles" aria-label="Block Blast">
+            <div class="row">
+              <span class="tile">B</span><span class="tile c2">L</span><span class="tile c3">O</span
+              ><span class="tile c2">C</span><span class="tile">K</span>
+            </div>
+            <div class="row">
+              <span class="tile c3">B</span><span class="tile">L</span><span class="tile c2">A</span
+              ><span class="tile c3">S</span><span class="tile c2">T</span>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          Letters as the game’s own pieces: rounded tiles, inner bevel, stacked two-by-five. Best
+          for a splash screen, app icon or loading state — less practical in a tight header.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="label"><span class="num">03</span> Neon Marquee</div>
+        <div class="stage">
+          <div class="neon-wrap">
+            <div class="neon-word">BLOCK BLAST</div>
+            <div class="neon-rule"></div>
+          </div>
+        </div>
+        <p class="note">
+          Thin neon tube with a pink-violet bloom. Calmer and more “arcade at night” — a good fit if
+          you later add a dark splash or an attract screen.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="label"><span class="num">04</span> Stacked Burst</div>
+        <div class="stage">
+          <div class="lockup" aria-label="Block Blast">
+            <div class="burst"></div>
+            <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffb84d" />
+                  <stop offset="0.55" stop-color="#ff5d8f" />
+                  <stop offset="1" stop-color="#a98bff" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="18" height="18" rx="4" fill="url(#g2)" />
+              <rect x="28" y="2" width="18" height="18" rx="4" fill="url(#g2)" opacity=".85" />
+              <rect x="2" y="28" width="18" height="18" rx="4" fill="url(#g2)" opacity=".7" />
+              <rect x="28" y="28" width="18" height="18" rx="4" fill="url(#g2)" opacity=".55" />
+            </svg>
+            <div class="small">BLOCK</div>
+            <div class="big">BLAST</div>
+          </div>
+        </div>
+        <p class="note">
+          A vertical lockup with a starburst behind it. Made for an app icon, store tile or social
+          card, where a wide one-line logo would shrink too far.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
